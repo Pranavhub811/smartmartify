@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartMart AI | Enterprise Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dark": "#040406",
+                    "tertiary-fixed": "#ffdcc6",
+                    "on-primary-container": "#1b0091",
+                    "on-background": "#dae2fd",
+                    "on-secondary-fixed": "#001f26",
+                    "rose-error": "#EF4444",
+                    "on-secondary-container": "#00424e",
+                    "tertiary-container": "#db761f",
+                    "inverse-primary": "#4f44e2",
+                    "surface": "#0b1326",
+                    "primary-container": "#8781ff",
+                    "surface-variant": "#2d3449",
+                    "surface-container-lowest": "#060e20",
+                    "secondary-fixed": "#acedff",
+                    "on-primary-fixed": "#100069",
+                    "glass-border": "rgba(255, 255, 255, 0.08)",
+                    "secondary-fixed-dim": "#4cd7f6",
+                    "outline": "#918fa1",
+                    "secondary": "#4cd7f6",
+                    "on-primary-fixed-variant": "#3622ca",
+                    "on-tertiary-container": "#461f00",
+                    "surface-dim": "#0b1326",
+                    "surface-tint": "#c4c0ff",
+                    "inverse-surface": "#dae2fd",
+                    "emerald-success": "#10B981",
+                    "outline-variant": "#464555",
+                    "surface-container-high": "#222a3d",
+                    "on-surface-variant": "#c7c4d8",
+                    "surface-container-highest": "#2d3449",
+                    "primary-fixed": "#e3dfff",
+                    "on-tertiary-fixed": "#301400",
+                    "on-tertiary-fixed-variant": "#713700",
+                    "background": "#0b1326",
+                    "surface-container": "#171f33",
+                    "surface-container-low": "#131b2e",
+                    "on-primary": "#2000a4",
+                    "amber-warning": "#F59E0B",
+                    "on-error": "#690005",
+                    "indigo-accent": "#4F46E5",
+                    "primary": "#c4c0ff",
+                    "error-container": "#93000a",
+                    "on-tertiary": "#502500",
+                    "tertiary-fixed-dim": "#ffb785",
+                    "secondary-container": "#03b5d3",
+                    "on-secondary-fixed-variant": "#004e5c",
+                    "inverse-on-surface": "#283044",
+                    "tertiary": "#ffb785",
+                    "on-secondary": "#003640",
+                    "primary-fixed-dim": "#c4c0ff",
+                    "error": "#ffb4ab",
+                    "on-error-container": "#ffdad6",
+                    "on-surface": "#dae2fd",
+                    "surface-bright": "#31394d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "20px",
+                    "container-margin": "24px",
+                    "section-gap": "48px",
+                    "panel-padding": "24px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Outfit"],
+                    "mono-data": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Outfit"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Outfit"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #040406;
+            color: #dae2fd;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .ai-glow {
+            box-shadow: inset 0 0 12px rgba(108, 99, 255, 0.2);
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(196, 192, 255, 0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .pulse-slow {
+            animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(1.05); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-dark font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/30 dark:bg-surface-dark/30 backdrop-blur-2xl border-b border-glass-border shadow-2xl shadow-surface-dark/50 flex items-center justify-between px-gutter h-16 w-full">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed cursor-pointer active:scale-95 transition-all" data-icon="grid_view">grid_view</span>
+<h1 class="font-display-lg text-display-lg-mobile tracking-tighter text-primary dark:text-primary-fixed">SmartMart AI</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-primary dark:text-primary-fixed font-bold font-label-md text-label-md transition-all" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:bg-white/5 transition-colors duration-300 px-3 py-2 rounded-lg font-label-md text-label-md" href="#">Intelligence</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:bg-white/5 transition-colors duration-300 px-3 py-2 rounded-lg font-label-md text-label-md" href="#">Inventory</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:bg-white/5 transition-colors duration-300 px-3 py-2 rounded-lg font-label-md text-label-md" href="#">Analytics</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-on-surface-variant cursor-pointer active:scale-95 transition-all" data-icon="search">search</span>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md font-bold hover:shadow-[0_0_20px_rgba(196,192,255,0.4)] transition-all active:scale-95">Demo</button>
+</div>
+</header>
+<main class="relative pt-32 pb-24 overflow-hidden">
+<!-- Background Ambient Effects -->
+<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary/10 blur-[120px] rounded-full pulse-slow"></div>
+<div class="absolute bottom-[10%] right-[-10%] w-[40%] h-[40%] bg-secondary/10 blur-[120px] rounded-full pulse-slow"></div>
+<div class="max-w-7xl mx-auto px-gutter relative z-10">
+<!-- Hero Section -->
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-base-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-label-md font-label-md mb-6 shimmer">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                        Enterprise AI V2.4 Now Live
+                    </div>
+<h2 class="font-display-lg text-display-lg text-on-surface leading-tight mb-6">
+                        The Intelligence Layer for <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Global Retailers.</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mb-10">
+                        SmartMart AI synthesizes millions of data points into actionable supply chain decisions, optimizing profit margins by up to 24% in real-time.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-xl font-headline-md text-headline-md font-bold shadow-xl hover:scale-105 transition-all flex items-center gap-2">
+                            Get Started
+                            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="glass-panel text-on-surface px-8 py-4 rounded-xl font-headline-md text-headline-md font-bold hover:bg-white/5 transition-all">
+                            View Demo
+                        </button>
+</div>
+<!-- Animated KPI Counters -->
+<div class="grid grid-cols-2 gap-8 mt-16 pt-12 border-t border-glass-border">
+<div>
+<div class="text-display-lg font-display-lg text-primary" id="rev-counter">$0</div>
+<div class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest">Real-time Revenue Opt.</div>
+</div>
+<div>
+<div class="text-display-lg font-display-lg text-secondary" id="prod-counter">0</div>
+<div class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest">Managed Products</div>
+</div>
+</div>
+</div>
+<!-- Dashboard Mockup -->
+<div class="relative group">
+<div class="absolute inset-0 bg-primary/20 blur-3xl rounded-full scale-75 group-hover:scale-100 transition-transform duration-1000"></div>
+<div class="glass-panel rounded-3xl p-6 shadow-2xl relative border-glass-border ai-glow">
+<div class="flex items-center justify-between mb-8">
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-rose-error/40"></div>
+<div class="w-3 h-3 rounded-full bg-amber-warning/40"></div>
+<div class="w-3 h-3 rounded-full bg-emerald-success/40"></div>
+</div>
+<div class="text-label-md text-on-surface-variant/50 font-mono-data">CORE_PROTOCOL_ACTIVE</div>
+</div>
+<div class="space-y-6">
+<!-- Visual Chart Mockup -->
+<div class="h-48 w-full bg-surface-dark/40 rounded-xl relative overflow-hidden border border-glass-border">
+<svg class="w-full h-full" viewbox="0 0 400 150">
+<path class="opacity-80" d="M0,120 Q50,110 80,80 T160,40 T240,90 T320,30 T400,60" fill="none" stroke="url(#grad1)" stroke-width="3">
+<animate attributename="stroke-dasharray" dur="3s" from="0,1000" repeatcount="indefinite" to="1000,0"></animate>
+</path>
+<defs>
+<lineargradient id="grad1" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" style="stop-color:var(--tw-primary);stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:var(--tw-secondary);stop-opacity:1"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dark/80 to-transparent"></div>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div class="p-4 rounded-lg bg-white/5 border border-glass-border">
+<div class="text-label-md text-on-surface-variant mb-1">Stock</div>
+<div class="font-mono-data text-emerald-success">98.2%</div>
+</div>
+<div class="p-4 rounded-lg bg-white/5 border border-glass-border">
+<div class="text-label-md text-on-surface-variant mb-1">Latency</div>
+<div class="font-mono-data text-primary">12ms</div>
+</div>
+<div class="p-4 rounded-lg bg-white/5 border border-glass-border">
+<div class="text-label-md text-on-surface-variant mb-1">Uptime</div>
+<div class="font-mono-data text-secondary">99.99</div>
+</div>
+</div>
+<div class="p-4 rounded-xl border border-primary/20 bg-primary/5 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="psychology">psychology</span>
+</div>
+<div class="flex-1">
+<div class="text-label-md font-bold text-primary">AI INSIGHT</div>
+<div class="text-body-sm text-on-surface-variant">Demand surge detected in North Sector. Adjusting supply chains.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Core Visualization -->
+<section class="section-gap pt-32">
+<div class="text-center mb-16">
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">Powered by Neural Core</h3>
+<p class="text-on-surface-variant font-body-md max-w-xl mx-auto">Our proprietary AI engine orchestrates every layer of your enterprise with mathematical precision.</p>
+</div>
+<div class="relative h-[400px] flex items-center justify-center">
+<!-- Central AI Orb -->
+<div class="w-48 h-48 rounded-full bg-primary/30 blur-[60px] absolute pulse-slow"></div>
+<div class="w-32 h-32 rounded-full border-2 border-primary/40 flex items-center justify-center relative z-20 glass-panel">
+<span class="material-symbols-outlined text-display-lg text-primary animate-pulse" style="font-variation-settings: 'FILL' 1;">blur_on</span>
+</div>
+<!-- Floating Data Nodes (Decorative) -->
+<div class="absolute inset-0 pointer-events-none" id="neural-nodes"></div>
+</div>
+</section>
+<!-- Value Props Bento Grid -->
+<section class="grid md:grid-cols-3 gap-gutter mt-section-gap">
+<!-- Real-time Intelligence -->
+<div class="glass-panel p-panel-padding rounded-3xl group hover:border-primary/50 transition-all cursor-default">
+<div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="bolt">bolt</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-3">Real-time Intelligence</h4>
+<p class="text-body-md text-on-surface-variant">Sub-millisecond data processing allows for immediate response to shifting consumer behaviors and market trends.</p>
+</div>
+<!-- Predictive Inventory -->
+<div class="glass-panel p-panel-padding rounded-3xl group hover:border-secondary/50 transition-all cursor-default">
+<div class="w-12 h-12 rounded-2xl bg-secondary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary" data-icon="inventory_2">inventory_2</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-3">Predictive Inventory</h4>
+<p class="text-body-md text-on-surface-variant">Eliminate stockouts and over-inventory with 98% accurate demand forecasting powered by regional behavioral models.</p>
+</div>
+<!-- Profit Optimization -->
+<div class="glass-panel p-panel-padding rounded-3xl group hover:border-tertiary/50 transition-all cursor-default">
+<div class="w-12 h-12 rounded-2xl bg-tertiary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-tertiary" data-icon="trending_up">trending_up</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-3">Profit Optimization</h4>
+<p class="text-body-md text-on-surface-variant">Dynamic pricing and logistic streamlining ensure every transaction contributes maximally to your bottom line.</p>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer Space -->
+<footer class="bg-surface-container-lowest/50 border-t border-glass-border pt-24 pb-12">
+<div class="max-w-7xl mx-auto px-gutter">
+<div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-16">
+<div class="max-w-xs">
+<h5 class="font-display-lg text-headline-md text-primary mb-4">SmartMart AI</h5>
+<p class="text-on-surface-variant text-body-sm">Advancing enterprise commerce through sovereign intelligence and predictive autonomy.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-12">
+<div class="space-y-4">
+<div class="text-on-surface font-bold text-label-md">Platform</div>
+<nav class="flex flex-col gap-2">
+<a class="text-on-surface-variant text-body-sm hover:text-primary transition-colors" href="#">Core Engine</a>
+<a class="text-on-surface-variant text-body-sm hover:text-primary transition-colors" href="#">Analytics</a>
+<a class="text-on-surface-variant text-body-sm hover:text-primary transition-colors" href="#">Security</a>
+</nav>
+</div>
+<div class="space-y-4">
+<div class="text-on-surface font-bold text-label-md">Company</div>
+<nav class="flex flex-col gap-2">
+<a class="text-on-surface-variant text-body-sm hover:text-primary transition-colors" href="#">About Us</a>
+<a class="text-on-surface-variant text-body-sm hover:text-primary transition-colors" href="#">Careers</a>
+<a class="text-on-surface-variant text-body-sm hover:text-primary transition-colors" href="#">Contact</a>
+</nav>
+</div>
+<div class="space-y-4">
+<div class="text-on-surface font-bold text-label-md">Social</div>
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full glass-panel flex items-center justify-center cursor-pointer hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="hub">hub</span>
+</div>
+<div class="w-8 h-8 rounded-full glass-panel flex items-center justify-center cursor-pointer hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="language">language</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-glass-border flex flex-col md:flex-row justify-between items-center gap-4 text-on-surface-variant text-label-md">
+<div>© 2024 SmartMart AI. Global Sovereignty Edition.</div>
+<div class="flex gap-8">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 md:hidden bg-surface/20 dark:bg-surface-dark/20 backdrop-blur-2xl border-t border-glass-border rounded-t-xl z-50 shadow-[0_-8px_32px_rgba(0,0,0,0.3)]">
+<div class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed drop-shadow-[0_0_8px_rgba(196,192,255,0.5)] cursor-pointer">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all duration-300 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span class="font-label-md text-label-md">Market</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all duration-300 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-md text-label-md">AI Insights</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all duration-300 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+</nav>
+<script>
+        // KPI Counter Animation
+        function animateCounter(id, target, prefix = '', suffix = '') {
+            let current = 0;
+            const element = document.getElementById(id);
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.innerText = prefix + target.toLocaleString() + suffix;
+                    clearInterval(timer);
+                } else {
+                    element.innerText = prefix + Math.floor(current).toLocaleString() + suffix;
+                }
+            }, 20);
+        }
+
+        // Neural Core Animation
+        function initNeuralNodes() {
+            const container = document.getElementById('neural-nodes');
+            const nodeCount = 15;
+            for (let i = 0; i < nodeCount; i++) {
+                const node = document.createElement('div');
+                node.className = 'absolute w-2 h-2 rounded-full bg-primary/40';
+                
+                // Random position
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 80 + Math.random() * 120;
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance;
+                
+                node.style.left = `calc(50% + ${x}px)`;
+                node.style.top = `calc(50% + ${y}px)`;
+                
+                // Random animation delay
+                node.style.animation = `pulse ${2 + Math.random() * 3}s infinite`;
+                node.style.animationDelay = `${Math.random() * 2}s`;
+                
+                container.appendChild(node);
+
+                // Add lines back to center
+                const line = document.createElement('div');
+                line.className = 'absolute bg-gradient-to-r from-primary/20 to-transparent h-[1px]';
+                line.style.width = `${distance}px`;
+                line.style.left = '50%';
+                line.style.top = '50%';
+                line.style.transformOrigin = '0 0';
+                line.style.transform = `rotate(${angle}rad)`;
+                line.style.opacity = '0.3';
+                container.appendChild(line);
+            }
+        }
+
+        window.onload = () => {
+            animateCounter('rev-counter', 750000, '$', '+');
+            animateCounter('prod-counter', 12000, '', '+');
+            initNeuralNodes();
+        };
+    </script>
+</body></html>
