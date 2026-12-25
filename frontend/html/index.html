@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ProfitPro — Sales, profit, and inventory intelligence dashboard powered by uploaded datasets." />
+  <title>ProfitPro | Dashboard</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0" rel="stylesheet" />
+
+  <!-- Shared Stylesheet (delivered after all HTML files) -->
+  <link rel="stylesheet" href="../css/index.css" />
+  <link rel="stylesheet" href="../css/ai-widget.css" />
+</head>
+<body class="pp-body is-empty-state">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Mobile Backdrop -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="brand-block">
+        <a href="index.html" class="brand-link">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="material-symbols-rounded">trending_up</span>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">ProfitPro</span>
+            <span class="brand-tagline">Track · Optimize · Grow</span>
+          </div>
+        </a>
+        <button type="button" class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Close navigation menu">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+
+      <nav class="nav-list" aria-label="Main Menu">
+        <a href="index.html" class="nav-item is-active" aria-current="page">
+          <span class="material-symbols-rounded">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="products.html" class="nav-item">
+          <span class="material-symbols-rounded">inventory_2</span>
+          <span>Products</span>
+        </a>
+        <a href="sales.html" class="nav-item">
+          <span class="material-symbols-rounded">receipt_long</span>
+          <span>Sales</span>
+        </a>
+        <a href="inventory.html" class="nav-item">
+          <span class="material-symbols-rounded">warehouse</span>
+          <span>Inventory</span>
+        </a>
+        <a href="reports.html" class="nav-item">
+          <span class="material-symbols-rounded">monitoring</span>
+          <span>Profit Reports</span>
+        </a>
+        <a href="alerts.html" class="nav-item">
+          <span class="material-symbols-rounded">notifications</span>
+          <span>Alerts</span>
+          <span class="nav-badge" id="sidebarAlertCount" hidden>0</span>
+        </a>
+        <a href="setting.html" class="nav-item">
+          <span class="material-symbols-rounded">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <!-- Upgrade Promo Card -->
+      <div class="sidebar-promo">
+        <div class="promo-rocket" aria-hidden="true">🚀</div>
+        <h2 class="promo-title">Boost Your Business!</h2>
+        <p class="promo-copy">Track smarter. Grow faster.</p>
+        <button type="button" class="btn-upgrade" id="upgradePlanBtn">
+          <span>Upgrade Plan</span>
+          <span class="material-symbols-rounded">arrow_forward</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Right Workspace -->
+    <div class="workspace">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Open navigation menu">
+            <span class="material-symbols-rounded">menu</span>
+          </button>
+          <label class="search-box" for="globalSearch">
+            <span class="material-symbols-rounded" aria-hidden="true">search</span>
+            <input
+              type="search"
+              id="globalSearch"
+              placeholder="Search uploaded products..."
+              autocomplete="off"
+              aria-label="Search uploaded products"
+              disabled
+            />
+          </label>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="btn-secondary-sm" id="uploadDatasetTopBtn">
+            <span class="material-symbols-rounded" aria-hidden="true">upload_file</span>
+            <span>Upload Dataset</span>
+          </button>
+
+          <div class="date-picker-wrap">
+            <label for="dateRangeSelect" class="sr-only">Select reporting period</label>
+            <span class="material-symbols-rounded" aria-hidden="true">calendar_today</span>
+            <select id="dateRangeSelect" class="date-select" disabled>
+              <option value="" selected>No dataset loaded</option>
+            </select>
+          </div>
+
+          <a href="alerts.html" class="icon-btn notif-btn" aria-label="Alerts">
+            <span class="material-symbols-rounded">notifications</span>
+            <span class="notif-dot" id="topbarNotifBadge" hidden>0</span>
+          </a>
+
+          <button type="button" class="profile-chip" id="profileMenuBtn" aria-expanded="false" aria-controls="profileDropdown">
+            <span class="avatar-circle" id="userAvatarInitial" aria-hidden="true">?</span>
+            <span class="material-symbols-rounded">expand_more</span>
+          </button>
+
+          <div class="profile-dropdown" id="profileDropdown" role="menu" hidden>
+            <div class="dropdown-header">
+              <strong id="dropdownUserName">Not Signed In</strong>
+              <span id="dropdownUserMeta">Connect backend or upload data</span>
+            </div>
+            <a href="setting.html" role="menuitem">Account &amp; Store Settings</a>
+            <a href="reports.html" role="menuitem">Export Report</a>
+            <button type="button" role="menuitem" id="authActionBtn">Sign In</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content" id="main-content">
+        <!-- Welcome Row -->
+        <section class="welcome-row" aria-labelledby="welcomeHeading">
+          <div>
+            <h1 id="welcomeHeading" class="page-title">Welcome to ProfitPro <span aria-hidden="true">👋</span></h1>
+            <p class="page-subtitle" id="datasetStatusText">Upload a sales &amp; inventory dataset to populate your dashboard.</p>
+          </div>
+          <div class="status-pill is-idle" id="systemStatusPill" role="status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="systemStatusLabel">Awaiting Dataset</span>
+          </div>
+        </section>
+
+        <!-- Dataset Upload Banner / Dropzone (Driven by user upload) -->
+        <section class="upload-banner" id="datasetUploadSection" aria-label="Upload Dataset">
+          <form class="upload-dropzone" id="datasetUploadForm" enctype="multipart/form-data">
+            <input
+              type="file"
+              id="datasetFileInput"
+              name="file"
+              accept=".csv,.xlsx,.xls,.json"
+              class="sr-only"
+            />
+            <div class="upload-icon-wrap" aria-hidden="true">
+              <span class="material-symbols-rounded">cloud_upload</span>
+            </div>
+            <div class="upload-copy">
+              <h2>Upload Sales &amp; Inventory Dataset</h2>
+              <p>Supports CSV, XLSX, or JSON. Metrics, charts, alerts, and rankings will calculate strictly from your file.</p>
+              <span class="upload-file-name" id="selectedFileName">No file selected</span>
+            </div>
+            <div class="upload-actions">
+              <button type="button" class="btn-outline" id="chooseFileBtn">Choose File</button>
+              <button type="submit" class="btn-primary" id="submitDatasetBtn" disabled>Process &amp; Analyze</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- KPI Strip (Populated dynamically after upload) -->
+        <section class="kpi-grid" aria-label="Key Performance Indicators">
+          <article class="kpi-card tone-blue">
+            <div class="kpi-icon-wrap" aria-hidden="true">
+              <span class="material-symbols-rounded">shopping_cart</span>
+            </div>
+            <div class="kpi-meta">
+              <span class="kpi-label">Total Quantity Sold</span>
+              <strong class="kpi-value tabular-num" id="kpiQtySold">—</strong>
+              <span class="kpi-delta" id="kpiQtyDelta">Awaiting data</span>
+            </div>
+            <canvas class="kpi-sparkline" id="sparkQty" aria-hidden="true"></canvas>
+          </article>
+
+          <article class="kpi-card tone-green">
+            <div class="kpi-icon-wrap" aria-hidden="true">
+              <span class="material-symbols-rounded">payments</span>
+            </div>
+            <div class="kpi-meta">
+              <span class="kpi-label">Total Profit</span>
+              <strong class="kpi-value tabular-num" id="kpiProfit">—</strong>
+              <span class="kpi-delta" id="kpiProfitDelta">Awaiting data</span>
+            </div>
+            <canvas class="kpi-sparkline" id="sparkProfit" aria-hidden="true"></canvas>
+          </article>
+
+          <article class="kpi-card tone-purple">
+            <div class="kpi-icon-wrap" aria-hidden="true">
+              <span class="material-symbols-rounded">bar_chart</span>
+            </div>
+            <div class="kpi-meta">
+              <span class="kpi-label">Total Revenue</span>
+              <strong class="kpi-value tabular-num" id="kpiRevenue">—</strong>
+              <span class="kpi-delta" id="kpiRevenueDelta">Awaiting data</span>
+            </div>
+            <canvas class="kpi-sparkline" id="sparkRevenue" aria-hidden="true"></canvas>
+          </article>
+
+          <article class="kpi-card tone-amber">
+            <div class="kpi-icon-wrap" aria-hidden="true">
+              <span class="material-symbols-rounded">package_2</span>
+            </div>
+            <div class="kpi-meta">
+              <span class="kpi-label">Total Orders</span>
+              <strong class="kpi-value tabular-num" id="kpiOrders">—</strong>
+              <span class="kpi-delta" id="kpiOrdersDelta">Awaiting data</span>
+            </div>
+            <canvas class="kpi-sparkline" id="sparkOrders" aria-hidden="true"></canvas>
+          </article>
+        </section>
+
+        <!-- Primary Bento Row: Analytics + Stock Alerts -->
+        <section class="bento-top" id="sales-analytics">
+          <!-- Sales & Profit Analytics Card -->
+          <div class="panel chart-panel">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="material-symbols-rounded accent-purple" aria-hidden="true">bar_chart</span>
+                <h2 class="panel-title">Sales &amp; Profit Analytics</h2>
+              </div>
+
+              <div class="segmented-control" role="group" aria-label="Analytics timeframe">
+                <button type="button" class="seg-btn" data-range="7D" disabled>7D</button>
+                <button type="button" class="seg-btn is-active" data-range="30D" aria-pressed="true" disabled>30D</button>
+                <button type="button" class="seg-btn" data-range="90D" disabled>90D</button>
+                <button type="button" class="seg-btn" data-range="1Y" disabled>1Y</button>
+              </div>
+            </div>
+
+            <div class="chart-legend-inline">
+              <span class="legend-item"><i class="dot dot-purple"></i> Sales Quantity</span>
+              <span class="legend-item"><i class="dot dot-green"></i> Profit</span>
+            </div>
+
+            <div class="chart-canvas-wrap" id="salesChartWrap">
+              <canvas id="salesProfitChart" aria-label="Sales Quantity and Profit trend chart"></canvas>
+              <div class="empty-overlay" id="salesChartEmpty">
+                <p>No chart data yet. Upload a dataset to render Sales &amp; Profit trends.</p>
+              </div>
+              <div class="chart-callout" id="salesChartCallout" role="note" hidden></div>
+            </div>
+          </div>
+
+          <!-- Right Alert Stack (Populated dynamically from dataset rules) -->
+          <div class="alerts-stack" id="alertsStack">
+            <article class="alert-card is-empty" id="overSellCard">
+              <div class="alert-card-top">
+                <div class="alert-heading">
+                  <span class="material-symbols-rounded" aria-hidden="true">error</span>
+                  <h2>Over-Sell Alert</h2>
+                </div>
+                <a href="alerts.html" class="link-action">View All →</a>
+              </div>
+              <p class="empty-copy" id="overSellText">No over-sell alerts calculated yet.</p>
+            </article>
+
+            <div class="alert-mini-grid">
+              <article class="alert-mini is-empty" id="lowStockCard">
+                <div class="mini-header">
+                  <span class="material-symbols-rounded" aria-hidden="true">warning</span>
+                  <h2>Low Stock Alert</h2>
+                </div>
+                <p class="empty-copy" id="lowStockText">No low-stock items yet.</p>
+              </article>
+
+              <article class="alert-mini is-empty" id="healthyStockCard">
+                <div class="mini-header">
+                  <span class="material-symbols-rounded" aria-hidden="true">check_circle</span>
+                  <h2>Stock Healthy</h2>
+                </div>
+                <p class="empty-copy" id="healthyStockText">No healthy stock summary yet.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Bento Row: Top Products + Inventory Overview + Profit Insights -->
+        <section class="bento-bottom">
+          <!-- Top Products Table -->
+          <div class="panel table-panel">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="material-symbols-rounded accent-amber" aria-hidden="true">emoji_events</span>
+                <h2 class="panel-title">Top Products</h2>
+              </div>
+              <a href="products.html" class="link-action">View All →</a>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table" id="topProductsTable">
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Product</th>
+                    <th scope="col" class="num-col">Quantity Sold</th>
+                    <th scope="col" class="num-col">Revenue</th>
+                    <th scope="col" class="num-col">Profit</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="topProductsBody">
+                  <tr class="empty-row">
+                    <td colspan="6">Upload a dataset to rank products by sales and profit.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Inventory Overview Donut -->
+          <div class="panel inventory-panel">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="material-symbols-rounded accent-blue" aria-hidden="true">inventory_2</span>
+                <h2 class="panel-title">Inventory Overview</h2>
+              </div>
+            </div>
+
+            <div class="donut-layout">
+              <div class="donut-wrap">
+                <canvas id="inventoryDonutChart" aria-label="Inventory health breakdown"></canvas>
+                <div class="donut-center">
+                  <strong class="tabular-num" id="donutPrimaryPct">—</strong>
+                  <span id="donutPrimaryLabel">No Data</span>
+                </div>
+              </div>
+
+              <ul class="donut-legend" id="inventoryLegend">
+                <li><i class="dot dot-green"></i> <span>In Stock <strong id="legInStock">—</strong></span></li>
+                <li><i class="dot dot-amber"></i> <span>Low Stock <strong id="legLowStock">—</strong></span></li>
+                <li><i class="dot dot-red"></i> <span>Over-Sold <strong id="legOverSold">—</strong></span></li>
+              </ul>
+            </div>
+
+            <div class="stock-value-box">
+              <span class="box-icon" aria-hidden="true">📦</span>
+              <div>
+                <span class="box-label">Total Stock Value</span>
+                <strong class="box-value tabular-num" id="totalStockValue">—</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profit Insights -->
+          <div class="panel insights-panel">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="material-symbols-rounded accent-amber" aria-hidden="true">lightbulb</span>
+                <h2 class="panel-title">Profit Insights</h2>
+              </div>
+              <a href="reports.html" class="icon-link" aria-label="Open detailed profit reports">
+                <span class="material-symbols-rounded">trending_up</span>
+              </a>
+            </div>
+
+            <ul class="insights-list" id="profitInsightsList">
+              <li class="empty-insight">
+                <span class="insight-icon is-muted" aria-hidden="true">•</span>
+                <p>Insights will generate automatically once your dataset is uploaded.</p>
+              </li>
+            </ul>
+
+            <a href="reports.html" class="btn-primary-full">
+              <span class="material-symbols-rounded" aria-hidden="true">bar_chart</span>
+              <span>View Detailed Report</span>
+              <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Live Region -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" hidden>
+    <div class="auth-card">
+      <button class="auth-close" type="button" id="authCloseBtn" aria-label="Close sign in">&times;</button>
+      <h2 id="authModalTitle">Sign in to ProfitPro</h2>
+      <p id="authModalHint">Use your account to keep your workspace secure.</p>
+      <form id="authForm" novalidate>
+        <label id="authNameLabel" hidden>Full name<input id="authName" type="text" maxlength="80" autocomplete="name"></label>
+        <label>Email<input id="authEmail" type="email" required autocomplete="email"></label>
+        <label>Password<input id="authPassword" type="password" required minlength="12" autocomplete="current-password"></label>
+        <p class="auth-error" id="authError" role="alert" hidden></p>
+        <button class="btn-primary" id="authSubmitBtn" type="submit">Sign In</button>
+      </form>
+      <button class="auth-switch" id="authSwitchBtn" type="button">Need an account? Create one</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="../js/index.js" defer></script>
+  <script src="../js/ai-widget.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ProfitPro — Dataset-driven warehouse stock levels, reorder points, and valuation." />
+  <title>ProfitPro | Inventory</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/inventory.css" />
+  <link rel="stylesheet" href="../css/ai-widget.css" />
+</head>
+<body class="pp-body is-empty-state">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="brand-block">
+        <a href="index.html" class="brand-link">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="material-symbols-rounded">trending_up</span>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">ProfitPro</span>
+            <span class="brand-tagline">Track · Optimize · Grow</span>
+          </div>
+        </a>
+        <button type="button" class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Close navigation menu">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+
+      <nav class="nav-list" aria-label="Main Menu">
+        <a href="index.html" class="nav-item">
+          <span class="material-symbols-rounded">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="products.html" class="nav-item">
+          <span class="material-symbols-rounded">inventory_2</span>
+          <span>Products</span>
+        </a>
+        <a href="sales.html" class="nav-item">
+          <span class="material-symbols-rounded">receipt_long</span>
+          <span>Sales</span>
+        </a>
+        <a href="inventory.html" class="nav-item is-active" aria-current="page">
+          <span class="material-symbols-rounded">warehouse</span>
+          <span>Inventory</span>
+        </a>
+        <a href="reports.html" class="nav-item">
+          <span class="material-symbols-rounded">monitoring</span>
+          <span>Profit Reports</span>
+        </a>
+        <a href="alerts.html" class="nav-item">
+          <span class="material-symbols-rounded">notifications</span>
+          <span>Alerts</span>
+          <span class="nav-badge" id="sidebarAlertCount" hidden>0</span>
+        </a>
+        <a href="setting.html" class="nav-item">
+          <span class="material-symbols-rounded">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-promo">
+        <div class="promo-rocket" aria-hidden="true">🚀</div>
+        <h2 class="promo-title">Boost Your Business!</h2>
+        <p class="promo-copy">Track smarter. Grow faster.</p>
+        <button type="button" class="btn-upgrade" id="upgradePlanBtn">
+          <span>Upgrade Plan</span>
+          <span class="material-symbols-rounded">arrow_forward</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Open navigation menu">
+            <span class="material-symbols-rounded">menu</span>
+          </button>
+          <label class="search-box" for="inventorySearch">
+            <span class="material-symbols-rounded" aria-hidden="true">search</span>
+            <input
+              type="search"
+              id="inventorySearch"
+              placeholder="Search SKU, warehouse, or item..."
+              autocomplete="off"
+              disabled
+            />
+          </label>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="btn-secondary-sm" id="uploadInventoryBtn">
+            <span class="material-symbols-rounded" aria-hidden="true">upload_file</span>
+            <span>Upload Stock Sheet</span>
+          </button>
+          <button type="button" class="btn-primary-sm" id="exportReorderBtn" disabled>
+            <span class="material-symbols-rounded" aria-hidden="true">assignment_returned</span>
+            <span>Export Reorder List</span>
+          </button>
+          <a href="alerts.html" class="icon-btn notif-btn" aria-label="Alerts">
+            <span class="material-symbols-rounded">notifications</span>
+            <span class="notif-dot" id="topbarNotifBadge" hidden>0</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content">
+        <section class="welcome-row">
+          <div>
+            <h1 class="page-title">Inventory Control</h1>
+            <p class="page-subtitle" id="inventoryStatusText">Upload an inventory dataset to monitor stock health, days-of-cover, and reorder queues.</p>
+          </div>
+          <div class="filter-toolbar" role="group" aria-label="Filter stock health">
+           <button type="button" class="chip-btn is-active" data-window="all" aria-pressed="true">All</button>
+            <button type="button" class="chip-btn" data-window="7d" aria-pressed="false">7D</button>
+            <button type="button" class="chip-btn" data-window="30d" aria-pressed="false">30D</button>
+            <button type="button" class="chip-btn" data-window="90d" aria-pressed="false">90D</button>
+          </div>
+        </section>
+
+        <input type="file" id="inventoryFileInput" accept=".csv,.xlsx,.xls,.json" class="sr-only" />
+
+        <section class="kpi-grid kpi-grid-3" aria-label="Inventory KPIs">
+          <article class="kpi-card tone-teal">
+            <div class="kpi-icon-wrap" aria-hidden="true">
+              <span class="material-symbols-rounded">inventory</span>
+            </div>
+            <div class="kpi-meta">
+              <span class="kpi-label">On-Hand Units</span>
+              <strong class="kpi-value tabular-num" id="invOnHandValue">—</strong>
+              <span class="kpi-delta" id="invOnHandHint">Awaiting upload</span>
+            </div>
+          </article>
+
+          <article class="kpi-card tone-amber">
+            <div class="kpi-icon-wrap" aria-hidden="true">
+              <span class="material-symbols-rounded">pending_actions</span>
+            </div>
+            <div class="kpi-meta">
+              <span class="kpi-label">Reorder Queue</span>
+              <strong class="kpi-value tabular-num" id="invReorderCount">—</strong>
+              <span class="kpi-delta" id="invReorderHint">Awaiting upload</span>
+            </div>
+          </article>
+
+          <article class="kpi-card tone-slate">
+            <div class="kpi-icon-wrap" aria-hidden="true">
+              <span class="material-symbols-rounded">account_balance</span>
+            </div>
+            <div class="kpi-meta">
+              <span class="kpi-label">Stock Valuation</span>
+              <strong class="kpi-value tabular-num" id="invValuationValue">—</strong>
+              <span class="kpi-delta" id="invValuationHint">Awaiting upload</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel table-panel" aria-label="Stock Ledger">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="material-symbols-rounded accent-teal" aria-hidden="true">fact_check</span>
+              <h2 class="panel-title">Warehouse Stock Ledger</h2>
+            </div>
+            <span class="meta-caption" id="inventoryRowCount">0 SKUs</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table" id="inventoryLedgerTable">
+              <thead>
+                <tr>
+                  <th scope="col">SKU</th>
+                  <th scope="col">Item</th>
+                  <th scope="col">Location</th>
+                  <th scope="col" class="num-col">On Hand</th>
+                  <th scope="col" class="num-col">Reorder Level</th>
+                  <th scope="col" class="num-col">Est. Cover (Days)</th>
+                  <th scope="col">Health</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryLedgerBody">
+                <tr class="empty-row">
+                  <td colspan="8">No stock records loaded. Click <strong>Upload Stock Sheet</strong> to calculate coverage.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../js/inventory.js" defer></script>
+  <script src="../js/ai-widget.js" defer></script>
+</body>
+</html>

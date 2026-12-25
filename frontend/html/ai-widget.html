@@ -1,0 +1,158 @@
+
+<!-- SmartMartify Floating AI Assistant -->
+
+<div class="smai-root" id="smai-root">
+
+    <!-- AI Chat Window -->
+    <section class="smai-panel"
+             id="smai-panel"
+             aria-label="SmartMart AI Chat"
+             aria-hidden="true">
+
+        <!-- Header -->
+        <header class="smai-header">
+
+            <div class="smai-brand">
+
+                <div class="smai-avatar">
+                    ✨
+                </div>
+
+                <div>
+                    <div class="smai-title">
+                        SmartMart AI
+                    </div>
+
+                    <div class="smai-status">
+                        <span></span>
+                        Your Business Assistant
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="smai-header-actions">
+
+                <button id="smai-minimize"
+                        class="smai-icon-btn"
+                        type="button">
+                    −
+                </button>
+
+                <button id="smai-close"
+                        class="smai-icon-btn"
+                        type="button">
+                    ×
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Chat Messages -->
+        <div class="smai-messages"
+             id="smai-messages"
+             aria-live="polite">
+
+            <div class="smai-message smai-message--assistant">
+
+                <div class="smai-message-bubble">
+
+                    Hi! 👋 I'm SmartMart AI.
+
+                    I can help you understand your sales,
+                    profits, inventory, products and
+                    business performance.
+
+                    What would you like to know today?
+
+                </div>
+
+            </div>
+
+
+            <!-- Suggested Questions -->
+            <div class="smai-suggestions"
+                 id="smai-suggestions">
+
+                <button type="button"
+                        data-prompt="Give me a summary of my business performance.">
+                    📊 Business Summary
+                </button>
+
+                <button type="button"
+                        data-prompt="Which products need restocking?">
+                    📦 Low Stock Products
+                </button>
+
+                <button type="button"
+                        data-prompt="Which products are most profitable?">
+                    💰 Top Profitable Products
+                </button>
+
+                <button type="button"
+                        data-prompt="Analyze my sales performance.">
+                    📈 Sales Analysis
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Message Input -->
+        <form class="smai-composer"
+              id="smai-form">
+
+            <textarea
+                id="smai-input"
+                placeholder="Ask anything about your business..."
+                rows="1"
+                maxlength="4000"
+                required>
+            </textarea>
+
+            <button type="submit"
+                    class="smai-send"
+                    id="smai-send"
+                    aria-label="Send message">
+
+                ➤
+
+            </button>
+
+        </form>
+
+
+        <!-- Footer -->
+        <div class="smai-footnote">
+            Powered by SmartMart AI
+        </div>
+
+    </section>
+
+
+    <!-- Floating Gradient Button -->
+    <button class="smai-launcher"
+            id="smai-launcher"
+            type="button"
+            aria-label="Open SmartMart AI Assistant"
+            aria-expanded="false"
+            aria-controls="smai-panel">
+
+        <span class="smai-launcher-glow"></span>
+
+        <span class="smai-launcher-icon">
+            ✨
+        </span>
+
+        <span class="smai-launcher-label">
+            Ask AI
+        </span>
+
+    </button>
+
+</div>
+<script src="../js/ai-widget.js" defer></script>
+</body>

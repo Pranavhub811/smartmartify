@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ProfitPro — Store configuration, alert thresholds, API connection, billing, and support." />
+  <title>ProfitPro | Settings</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/setting.css" />
+  <link rel="stylesheet" href="../css/ai-widget.css" />
+</head>
+<body class="pp-body">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="brand-block">
+        <a href="index.html" class="brand-link">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="material-symbols-rounded">trending_up</span>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">ProfitPro</span>
+            <span class="brand-tagline">Track · Optimize · Grow</span>
+          </div>
+        </a>
+        <button type="button" class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Close navigation menu">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+
+      <nav class="nav-list" aria-label="Main Menu">
+        <a href="index.html" class="nav-item">
+          <span class="material-symbols-rounded">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="products.html" class="nav-item">
+          <span class="material-symbols-rounded">inventory_2</span>
+          <span>Products</span>
+        </a>
+        <a href="sales.html" class="nav-item">
+          <span class="material-symbols-rounded">receipt_long</span>
+          <span>Sales</span>
+        </a>
+        <a href="inventory.html" class="nav-item">
+          <span class="material-symbols-rounded">warehouse</span>
+          <span>Inventory</span>
+        </a>
+        <a href="reports.html" class="nav-item">
+          <span class="material-symbols-rounded">monitoring</span>
+          <span>Profit Reports</span>
+        </a>
+        <a href="alerts.html" class="nav-item">
+          <span class="material-symbols-rounded">notifications</span>
+          <span>Alerts</span>
+          <span class="nav-badge" id="sidebarAlertCount" hidden>0</span>
+        </a>
+        <a href="setting.html" class="nav-item is-active" aria-current="page">
+          <span class="material-symbols-rounded">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-promo">
+        <div class="promo-rocket" aria-hidden="true">🚀</div>
+        <h2 class="promo-title">Boost Your Business!</h2>
+        <p class="promo-copy">Track smarter. Grow faster.</p>
+        <a href="#billing" class="btn-upgrade">
+          <span>Upgrade Plan</span>
+          <span class="material-symbols-rounded">arrow_forward</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Right Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Open navigation menu">
+            <span class="material-symbols-rounded">menu</span>
+          </button>
+          <span class="topbar-heading">Workspace Configuration</span>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="btn-outline" id="resetSettingsBtn">
+            <span class="material-symbols-rounded" aria-hidden="true">restart_alt</span>
+            <span>Reset</span>
+          </button>
+          <button type="submit" form="settingsForm" class="btn-primary-sm" id="saveSettingsBtn">
+            <span class="material-symbols-rounded" aria-hidden="true">save</span>
+            <span>Save Changes</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content">
+        <section class="welcome-row">
+          <div>
+            <h1 class="page-title">Settings</h1>
+            <p class="page-subtitle">Configure your store profile, alert thresholds, backend API endpoint, and cached datasets.</p>
+          </div>
+          <div class="status-pill" id="saveStatusPill" role="status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="saveStatusText">Local preferences ready</span>
+          </div>
+        </section>
+
+        <!-- Quick Section Tabs -->
+        <nav class="section-tabs" aria-label="Settings Sections">
+          <a href="#store-profile" class="tab-chip is-active">Store Profile</a>
+          <a href="#alert-rules" class="tab-chip">Alert Rules</a>
+          <a href="#backend-api" class="tab-chip">Backend &amp; Data</a>
+          <a href="#billing" class="tab-chip">Plan &amp; Billing</a>
+          <a href="#support" class="tab-chip">Help &amp; Support</a>
+        </nav>
+
+        <form id="settingsForm" class="settings-grid">
+          <!-- Store Profile -->
+          <section class="panel" id="store-profile">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="material-symbols-rounded accent-indigo" aria-hidden="true">storefront</span>
+                <h2 class="panel-title">Store Profile</h2>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="storeName">Business / Store Name</label>
+                <input type="text" id="storeName" name="storeName" class="field-input" placeholder="e.g., SmartMart Retail" />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="ownerEmail">Admin Email</label>
+                <input type="email" id="ownerEmail" name="ownerEmail" class="field-input" placeholder="admin@yourstore.com" />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="currencySelect">Default Currency</label>
+                <select id="currencySelect" name="currency" class="field-input">
+                  <option value="INR" selected>INR (₹) — Indian Rupee</option>
+                  <option value="USD">USD ($) — US Dollar</option>
+                  <option value="EUR">EUR (€) — Euro</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="fiscalMonth">Fiscal Year Start</label>
+                <select id="fiscalMonth" name="fiscalMonth" class="field-input">
+                  <option value="4" selected>April</option>
+                  <option value="1">January</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- Alert Rules -->
+          <section class="panel" id="alert-rules">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="material-symbols-rounded accent-amber" aria-hidden="true">tune</span>
+                <h2 class="panel-title">Alert Rules &amp; Thresholds</h2>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="lowStockThreshold">Low Stock Threshold (units)</label>
+                <input type="number" id="lowStockThreshold" name="lowStockThreshold" class="field-input" min="1" value="60" />
+                <span class="field-hint">Items at or below this quantity trigger a Low Stock warning.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="overSellRatio">Over-Sell Multiplier (%)</label>
+                <input type="number" id="overSellRatio" name="overSellRatio" class="field-input" min="100" value="125" />
+                <span class="field-hint">Flag products reaching this percentage of expected sales target.</span>
+              </div>
+            </div>
+
+            <div class="toggle-list">
+              <label class="toggle-row" for="toggleEmailAlerts">
+                <div>
+                  <strong>Email Digests</strong>
+                  <span>Receive daily low-stock and over-sell summaries.</span>
+                </div>
+                <input type="checkbox" id="toggleEmailAlerts" name="emailAlerts" class="toggle-input" checked />
+              </label>
+
+              <label class="toggle-row" for="toggleAutoInsights">
+                <div>
+                  <strong>Automated Profit Insights</strong>
+                  <span>Generate margin and top-contributor takeaways on dataset upload.</span>
+                </div>
+                <input type="checkbox" id="toggleAutoInsights" name="autoInsights" class="toggle-input" checked />
+              </label>
+            </div>
+          </section>
+
+          <!-- Backend API & Data Management -->
+          <section class="panel" id="backend-api">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="material-symbols-rounded accent-blue" aria-hidden="true">dns</span>
+                <h2 class="panel-title">Backend API &amp; Dataset Cache</h2>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="apiBaseUrl">FastAPI Backend URL</label>
+              <input type="url" id="apiBaseUrl" name="apiBaseUrl" class="field-input" placeholder="http://localhost:8000/api" />
+              <span class="field-hint">Leave blank to use relative <code>/api</code> or local browser dataset parsing.</span>
+            </div>
+
+            <div class="danger-zone">
+              <div>
+                <strong>Clear Cached Datasets</strong>
+                <p>Removes uploaded Dashboard, Sales, and Inventory data stored in this browser.</p>
+              </div>
+              <button type="button" class="btn-danger-outline" id="clearCacheBtn">
+                <span class="material-symbols-rounded" aria-hidden="true">delete_sweep</span>
+                <span>Clear Local Data</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Plan & Billing -->
+          <section class="panel" id="billing">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="material-symbols-rounded accent-indigo" aria-hidden="true">workspace_premium</span>
+                <h2 class="panel-title">Plan &amp; Billing</h2>
+              </div>
+              <span class="plan-badge">Starter</span>
+            </div>
+
+            <p class="panel-copy">Upgrade to Pro to unlock multi-warehouse sync, automated MongoDB backups, and scheduled PDF profit reports.</p>
+            <div class="inline-actions">
+              <button type="button" class="btn-primary-sm" id="requestUpgradeBtn">Request Pro Access</button>
+              <a href="reports.html" class="btn-outline">View Usage Reports</a>
+            </div>
+          </section>
+
+          <!-- Help & Support -->
+          <section class="panel" id="support">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="material-symbols-rounded accent-emerald" aria-hidden="true">support_agent</span>
+                <h2 class="panel-title">Help &amp; Support</h2>
+              </div>
+            </div>
+
+            <p class="panel-copy">Need help formatting your CSV/XLSX dataset or connecting your FastAPI + MongoDB server?</p>
+            <ul class="support-list">
+              <li><strong>Required CSV columns:</strong> <code>product</code>, <code>sku</code>, <code>category</code>, <code>quantity_sold</code>, <code>revenue</code>, <code>profit</code>, <code>stock</code>, <code>cost_price</code></li>
+              <li><strong>Optional columns:</strong> <code>date</code>, <code>order_id</code>, <code>target</code>, <code>location</code>, <code>reorder_level</code></li>
+            </ul>
+          </section>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (() => {
+      const SETTINGS_KEY = "profitpro_settings_v1";
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("sidebarBackdrop");
+      const openBtn = document.getElementById("openSidebarBtn");
+      const closeBtn = document.getElementById("closeSidebarBtn");
+      const form = document.getElementById("settingsForm");
+      const resetBtn = document.getElementById("resetSettingsBtn");
+      const clearCacheBtn = document.getElementById("clearCacheBtn");
+      const requestUpgradeBtn = document.getElementById("requestUpgradeBtn");
+      const statusText = document.getElementById("saveStatusText");
+      const toastRegion = document.getElementById("toastRegion");
+
+      const toast = (msg) => {
+        if (!toastRegion) return;
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        toastRegion.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      };
+
+      const setSidebarOpen = (open) => {
+        sidebar?.classList.toggle("is-open", open);
+        if (backdrop) backdrop.hidden = !open;
+      };
+
+      openBtn?.addEventListener("click", () => setSidebarOpen(true));
+      closeBtn?.addEventListener("click", () => setSidebarOpen(false));
+      backdrop?.addEventListener("click", () => setSidebarOpen(false));
+
+      const loadSettings = () => {
+        try {
+          const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+          if (saved.storeName) document.getElementById("storeName").value = saved.storeName;
+          if (saved.ownerEmail) document.getElementById("ownerEmail").value = saved.ownerEmail;
+          if (saved.currency) document.getElementById("currencySelect").value = saved.currency;
+          if (saved.fiscalMonth) document.getElementById("fiscalMonth").value = saved.fiscalMonth;
+          if (saved.lowStockThreshold) document.getElementById("lowStockThreshold").value = saved.lowStockThreshold;
+          if (saved.overSellRatio) document.getElementById("overSellRatio").value = saved.overSellRatio;
+          if (saved.apiBaseUrl) document.getElementById("apiBaseUrl").value = saved.apiBaseUrl;
+          if (typeof saved.emailAlerts === "boolean") document.getElementById("toggleEmailAlerts").checked = saved.emailAlerts;
+          if (typeof saved.autoInsights === "boolean") document.getElementById("toggleAutoInsights").checked = saved.autoInsights;
+        } catch (_) {}
+      };
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const payload = {
+          storeName: document.getElementById("storeName").value.trim(),
+          ownerEmail: document.getElementById("ownerEmail").value.trim(),
+          currency: document.getElementById("currencySelect").value,
+          fiscalMonth: document.getElementById("fiscalMonth").value,
+          lowStockThreshold: Number(document.getElementById("lowStockThreshold").value) || 60,
+          overSellRatio: Number(document.getElementById("overSellRatio").value) || 125,
+          apiBaseUrl: document.getElementById("apiBaseUrl").value.trim(),
+          emailAlerts: document.getElementById("toggleEmailAlerts").checked,
+          autoInsights: document.getElementById("toggleAutoInsights").checked,
+        };
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(payload));
+        if (statusText) statusText.textContent = "Preferences saved locally";
+        toast("Settings saved.");
+      });
+
+      resetBtn?.addEventListener("click", () => {
+        localStorage.removeItem(SETTINGS_KEY);
+        form?.reset();
+        if (statusText) statusText.textContent = "Defaults restored";
+        toast("Settings reset to defaults.");
+      });
+
+      clearCacheBtn?.addEventListener("click", () => {
+        localStorage.removeItem("profitpro_dashboard_dataset_v1");
+        localStorage.removeItem("profitpro_sales_dataset_v1");
+        localStorage.removeItem("profitpro_inventory_dataset_v1");
+        toast("Cleared cached datasets from this browser.");
+      });
+
+      requestUpgradeBtn?.addEventListener("click", () => {
+        toast("Pro upgrade request noted for demo.");
+      });
+
+      loadSettings();
+    })();
+  </script>
+  <script src="../js/ai-widget.js" defer></script>
+</body>
+</html>

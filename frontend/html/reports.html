@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ProfitPro — Dataset-driven profit reports, margin breakdowns, and CSV/JSON exports." />
+  <title>ProfitPro | Profit Reports</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0" rel="stylesheet" />
+
+  <!-- Shared Stylesheet (delivered after all HTML files) -->
+  <link rel="stylesheet" href="../css/resports.css" />
+  <link rel="stylesheet" href="../css/ai-widget.css" />
+</head>
+<body class="pp-body is-empty-state">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="brand-block">
+        <a href="index.html" class="brand-link">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="material-symbols-rounded">trending_up</span>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">ProfitPro</span>
+            <span class="brand-tagline">Track · Optimize · Grow</span>
+          </div>
+        </a>
+        <button type="button" class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Close navigation menu">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+
+      <nav class="nav-list" aria-label="Main Menu">
+        <a href="index.html" class="nav-item">
+          <span class="material-symbols-rounded">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="products.html" class="nav-item">
+          <span class="material-symbols-rounded">inventory_2</span>
+          <span>Products</span>
+        </a>
+        <a href="sales.html" class="nav-item">
+          <span class="material-symbols-rounded">receipt_long</span>
+          <span>Sales</span>
+        </a>
+        <a href="inventory.html" class="nav-item">
+          <span class="material-symbols-rounded">warehouse</span>
+          <span>Inventory</span>
+        </a>
+        <a href="reports.html" class="nav-item is-active" aria-current="page">
+          <span class="material-symbols-rounded">monitoring</span>
+          <span>Profit Reports</span>
+        </a>
+        <a href="alerts.html" class="nav-item">
+          <span class="material-symbols-rounded">notifications</span>
+          <span>Alerts</span>
+          <span class="nav-badge" id="sidebarAlertCount" hidden>0</span>
+        </a>
+        <a href="setting.html" class="nav-item">
+          <span class="material-symbols-rounded">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-promo">
+        <div class="promo-rocket" aria-hidden="true">🚀</div>
+        <h2 class="promo-title">Boost Your Business!</h2>
+        <p class="promo-copy">Track smarter. Grow faster.</p>
+        <button type="button" class="btn-upgrade" id="upgradePlanBtn">
+          <span>Upgrade Plan</span>
+          <span class="material-symbols-rounded">arrow_forward</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Right Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Open navigation menu">
+            <span class="material-symbols-rounded">menu</span>
+          </button>
+          <div class="date-picker-wrap">
+            <label for="reportPeriodSelect" class="sr-only">Report period</label>
+            <span class="material-symbols-rounded" aria-hidden="true">calendar_today</span>
+            <select id="reportPeriodSelect" class="date-select" disabled>
+              <option value="" selected>No dataset loaded</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="btn-outline" id="exportCsvBtn" disabled>
+            <span class="material-symbols-rounded" aria-hidden="true">table_view</span>
+            <span>Export CSV</span>
+          </button>
+          <button type="button" class="btn-primary-sm" id="printReportBtn" disabled>
+            <span class="material-symbols-rounded" aria-hidden="true">print</span>
+            <span>Print / PDF</span>
+          </button>
+          <a href="alerts.html" class="icon-btn notif-btn" aria-label="Alerts">
+            <span class="material-symbols-rounded">notifications</span>
+            <span class="notif-dot" id="topbarNotifBadge" hidden>0</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content">
+        <section class="welcome-row">
+          <div>
+            <h1 class="page-title">Profit Reports</h1>
+            <p class="page-subtitle" id="reportStatusText">Upload a dataset on Dashboard or Products to compute margins and exports.</p>
+          </div>
+          <a href="index.html#datasetUploadSection" class="btn-secondary-sm">
+            <span class="material-symbols-rounded" aria-hidden="true">upload_file</span>
+            <span>Upload Dataset</span>
+          </a>
+        </section>
+
+        <!-- Summary KPIs -->
+        <section class="kpi-grid kpi-grid-3" aria-label="Profit Summary">
+          <article class="kpi-card tone-green">
+            <div class="kpi-icon-wrap" aria-hidden="true">
+              <span class="material-symbols-rounded">payments</span>
+            </div>
+            <div class="kpi-meta">
+              <span class="kpi-label">Net Profit</span>
+              <strong class="kpi-value tabular-num" id="reportNetProfit">—</strong>
+              <span class="kpi-delta" id="reportProfitDelta">Awaiting data</span>
+            </div>
+          </article>
+
+          <article class="kpi-card tone-purple">
+            <div class="kpi-icon-wrap" aria-hidden="true">
+              <span class="material-symbols-rounded">percent</span>
+            </div>
+            <div class="kpi-meta">
+              <span class="kpi-label">Gross Margin</span>
+              <strong class="kpi-value tabular-num" id="reportMarginPct">—</strong>
+              <span class="kpi-delta" id="reportMarginHint">Awaiting data</span>
+            </div>
+          </article>
+
+          <article class="kpi-card tone-blue">
+            <div class="kpi-icon-wrap" aria-hidden="true">
+              <span class="material-symbols-rounded">stars</span>
+            </div>
+            <div class="kpi-meta">
+              <span class="kpi-label">Top Profit Contributor</span>
+              <strong class="kpi-value" id="reportTopContributor">—</strong>
+              <span class="kpi-delta" id="reportTopShare">Awaiting data</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Category Breakdown + Insights -->
+        <section class="bento-top">
+          <div class="panel chart-panel">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="material-symbols-rounded accent-purple" aria-hidden="true">bar_chart</span>
+                <h2 class="panel-title">Profit by Category</h2>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="categoryProfitChart" aria-label="Profit breakdown by category"></canvas>
+              <div class="empty-overlay" id="categoryChartEmpty">
+                <p>No category breakdown available until a dataset is processed.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel insights-panel">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="material-symbols-rounded accent-amber" aria-hidden="true">lightbulb</span>
+                <h2 class="panel-title">Automated Takeaways</h2>
+              </div>
+            </div>
+            <ul class="insights-list" id="reportInsightsList">
+              <li class="empty-insight">
+                <span class="insight-icon is-muted" aria-hidden="true">•</span>
+                <p>Takeaways will populate after dataset upload.</p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Breakdown Table -->
+        <section class="panel table-panel" aria-label="Category Profit Ledger">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="material-symbols-rounded accent-blue" aria-hidden="true">summarize</span>
+              <h2 class="panel-title">Category Ledger</h2>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" id="categoryLedgerTable">
+              <thead>
+                <tr>
+                  <th scope="col">Category</th>
+                  <th scope="col" class="num-col">Units Sold</th>
+                  <th scope="col" class="num-col">Revenue</th>
+                  <th scope="col" class="num-col">Profit</th>
+                  <th scope="col" class="num-col">Margin %</th>
+                </tr>
+              </thead>
+              <tbody id="categoryLedgerBody">
+                <tr class="empty-row">
+                  <td colspan="5">No ledger rows yet. Upload a dataset to generate category reports.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="../js/report.js" defer></script>
+  <script src="../js/ai-widget.js" defer></script>
+</body>
+</html>
